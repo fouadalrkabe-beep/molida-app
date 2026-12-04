@@ -5,429 +5,1060 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <title>إدارة المولدة والمشتركين</title>
+  <title>إدارة المولدة الأهلية</title>
   <style>
     :root {
-      --bg: #0f172a;
-      --card: #1e293b;
-      --card-2: #273549;
-      --text: #f8fafc;
+      --bg: #0b1118;
+      --surface: #131c26;
+      --surface-2: #192431;
+      --border: #243242;
+      --text: #f1f5f9;
       --muted: #94a3b8;
-      --accent: #22c55e;
-      --accent-dark: #16a34a;
-      --danger: #ef4444;
-      --warning: #f59e0b;
-      --info: #38bdf8;
-      --border: #334155;
+      --emerald: #10b981;
+      --emerald-dim: rgba(16, 185, 129, 0.14);
+      --gold: #f59e0b;
+      --gold-dim: rgba(245, 158, 11, 0.15);
+      --red: #ef4444;
+      --red-dim: rgba(239, 68, 68, 0.15);
+      --blue: #3b82f6;
+      --radius: 16px;
     }
-    * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Tahoma, Arial, sans-serif; }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Tahoma, Arial, sans-serif;
+    }
+
     body {
       margin: 0;
       background: var(--bg);
       color: var(--text);
-      padding-bottom: 36px;
+      padding-bottom: 40px;
     }
-    header {
-      background: #0b1120;
-      border-bottom: 1px solid var(--border);
-      padding: 14px 16px;
-      position: sticky;
-      top: 0;
-      z-index: 20;
+
+    .container {
+      max-width: 520px;
+      margin: 0 auto;
+      padding: 14px;
+    }
+
+    /* Header */
+    .header-card {
+      background: linear-gradient(145deg, #16212e, #0f1720);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 14px;
+      margin-bottom: 14px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.35);
+    }
+
+    .header-top {
       display: flex;
+      align-items: center;
       justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .brand {
+      display: flex;
       align-items: center;
       gap: 10px;
     }
-    .brand { display: flex; align-items: center; gap: 10px; }
-    .brand-icon {
-      width: 36px; height: 36px; border-radius: 10px;
-      background: rgba(34,197,94,0.15); border: 1px solid rgba(34,197,94,0.4);
-      display: grid; place-items: center; color: var(--accent);
+
+    .bolt-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #f59e0b, #d97706);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      color: #0b1118;
+      font-weight: bold;
+      flex-shrink: 0;
     }
-    h1 { font-size: 16px; margin: 0; }
-    .sub { font-size: 12px; color: var(--muted); }
-    .role-pill {
-      background: var(--card);
-      border: 1px solid var(--border);
+
+    .brand h1 {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 800;
+    }
+
+    .month-select {
+      margin-top: 4px;
+      background: var(--surface-2);
       color: var(--text);
-      padding: 6px 10px;
-      border-radius: 999px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 3px 8px;
       font-size: 12px;
+    }
+
+    .header-badges {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 6px;
+    }
+
+    .pill-btn {
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      border-radius: 999px;
+      padding: 5px 11px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .status-stopped {
+      background: var(--red-dim);
+      border-color: rgba(239, 68, 68, 0.4);
+      color: #fca5a5;
+    }
+
+    .status-running {
+      background: var(--emerald-dim);
+      border-color: rgba(16, 185, 129, 0.4);
+      color: #6ee7b7;
+    }
+
+    .main-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      background: #0b1118;
+      padding: 5px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+    }
+
+    .main-tab {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      padding: 10px 8px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .main-tab.active {
+      background: var(--surface-2);
+      color: var(--emerald);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+    }
+
+    /* Tariff Card */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px;
+      margin-bottom: 12px;
+    }
+
+    .tariff-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .tariff-box {
+      background: var(--surface-2);
+      border-radius: 12px;
+      padding: 10px;
+      border: 1px solid var(--border);
+      text-align: center;
+    }
+
+    .tariff-box.gold {
+      border-color: rgba(245, 158, 11, 0.45);
+      background: linear-gradient(180deg, rgba(245, 158, 11, 0.1), var(--surface-2));
+    }
+
+    .tariff-label {
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+
+    .tariff-val {
+      font-size: 17px;
+      font-weight: 800;
+    }
+
+    .gold-text { color: var(--gold); }
+    .emerald-text { color: var(--emerald); }
+    .red-text { color: #f87171; }
+
+    .btn-secondary {
+      width: 100%;
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 9px;
+      font-size: 13px;
+      font-weight: 700;
       cursor: pointer;
     }
-    .container { max-width: 760px; margin: 0 auto; padding: 14px; }
-    .stats {
+
+    /* 4 Stat Cards */
+    .stats-grid {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: 1fr 1fr;
       gap: 10px;
       margin-bottom: 14px;
     }
+
     .stat-card {
-      background: var(--card);
+      background: var(--surface);
       border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 13px;
+      position: relative;
+    }
+
+    .stat-card.highlight {
+      background: linear-gradient(145deg, #102a24, #131c26);
+      border-color: rgba(16, 185, 129, 0.45);
+    }
+
+    .stat-title {
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 6px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .stat-main {
+      font-size: 18px;
+      font-weight: 800;
+      margin-bottom: 4px;
+    }
+
+    .stat-sub {
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    /* Sub Tabs */
+    .sub-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .sub-tab {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      padding: 11px;
       border-radius: 12px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .sub-tab.active {
+      background: var(--emerald);
+      color: #062118;
+      border-color: var(--emerald);
+    }
+
+    /* Search & Add */
+    .search-box {
+      width: 100%;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 14px;
+      margin-bottom: 10px;
+      outline: none;
+    }
+
+    .search-box:focus {
+      border-color: var(--emerald);
+    }
+
+    .filter-row {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 8px;
+      margin-bottom: 8px;
+    }
+
+    .filter-pill {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      border-radius: 999px;
+      padding: 5px 12px;
+      font-size: 12px;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+
+    .filter-pill.active {
+      background: var(--emerald-dim);
+      border-color: var(--emerald);
+      color: var(--emerald);
+      font-weight: 700;
+    }
+
+    .btn-primary {
+      width: 100%;
+      background: var(--emerald);
+      color: #052016;
+      border: none;
+      border-radius: 13px;
+      padding: 13px;
+      font-size: 15px;
+      font-weight: 800;
+      cursor: pointer;
+      margin-bottom: 14px;
+      box-shadow: 0 6px 18px rgba(16, 185, 129, 0.25);
+    }
+
+    /* Subscriber Items */
+    .sub-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 15px;
+      padding: 13px;
+      margin-bottom: 10px;
+    }
+
+    .sub-item-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 8px;
+    }
+
+    .sub-name {
+      font-size: 15px;
+      font-weight: 800;
+      margin-bottom: 3px;
+    }
+
+    .sub-meta {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .badge {
+      padding: 3px 9px;
+      border-radius: 8px;
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .badge-gold {
+      background: var(--gold-dim);
+      color: var(--gold);
+      border: 1px solid rgba(245, 158, 11, 0.35);
+    }
+
+    .badge-normal {
+      background: rgba(59, 130, 246, 0.15);
+      color: #93c5fd;
+      border: 1px solid rgba(59, 130, 246, 0.35);
+    }
+
+    .sub-money {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      background: var(--surface-2);
+      border-radius: 10px;
+      padding: 8px;
+      margin-bottom: 10px;
+      text-align: center;
+      font-size: 12px;
+    }
+
+    .sub-money span {
+      display: block;
+      color: var(--muted);
+      font-size: 10px;
+      margin-bottom: 2px;
+    }
+
+    .sub-actions {
+      display: flex;
+      gap: 6px;
+    }
+
+    .act-btn {
+      flex: 1;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      border-radius: 9px;
+      padding: 8px 6px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .act-pay {
+      background: var(--emerald-dim);
+      border-color: rgba(16, 185, 129, 0.4);
+      color: #6ee7b7;
+    }
+
+    .act-wa {
+      background: rgba(34, 197, 94, 0.12);
+      border-color: rgba(34, 197, 94, 0.35);
+      color: #86efac;
+    }
+
+    .act-del {
+      flex: 0.45;
+      background: var(--red-dim);
+      border-color: rgba(239, 68, 68, 0.35);
+      color: #fca5a5;
+    }
+
+    /* Modals */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.72);
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+      z-index: 999;
       padding: 12px;
     }
-    .stat-label { font-size: 11px; color: var(--muted); margin-bottom: 4px; }
-    .stat-val { font-size: 16px; font-weight: 700; }
-    .card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 14px;
-      margin-bottom: 14px;
+
+    .modal-backdrop.open {
+      display: flex;
     }
-    .card-title { font-size: 14px; font-weight: 700; margin: 0 0 12px 0; }
-    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-    @media (max-width: 560px) { .grid-2 { grid-template-columns: 1fr; } }
-    label { display: block; font-size: 12px; color: var(--muted); margin-bottom: 4px; }
-    input, select {
+
+    .modal {
       width: 100%;
-      background: var(--bg);
+      max-width: 500px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 16px;
+      max-height: 88vh;
+      overflow-y: auto;
+    }
+
+    .modal h3 {
+      margin: 0 0 12px;
+      font-size: 16px;
+    }
+
+    .field {
+      margin-bottom: 10px;
+    }
+
+    .field label {
+      display: block;
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    .field input, .field select, .field textarea {
+      width: 100%;
+      background: var(--surface-2);
       border: 1px solid var(--border);
       color: var(--text);
       border-radius: 10px;
       padding: 10px 12px;
       font-size: 14px;
-      outline: none;
     }
-    input:focus, select:focus { border-color: var(--info); }
-    .btn {
-      border: none;
-      border-radius: 10px;
-      padding: 10px 14px;
-      font-size: 13px;
-      font-weight: 700;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
+
+    .modal-btns {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 12px;
     }
-    .btn-primary { background: var(--accent); color: #052e16; width: 100%; margin-top: 10px; }
-    .btn-wa { background: #16a34a; color: #fff; }
-    .btn-pay { background: #0284c7; color: #fff; }
-    .btn-del { background: rgba(239,68,68,0.16); color: #fca5a5; border: 1px solid rgba(239,68,68,0.35); }
-    .btn-ghost { background: var(--card-2); color: var(--text); border: 1px solid var(--border); }
-    .search-row { display: flex; gap: 8px; margin-bottom: 12px; }
-    .subscriber {
-      background: var(--card-2);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 12px;
-      margin-bottom: 10px;
-    }
-    .sub-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
-    .sub-name { font-size: 15px; font-weight: 700; }
-    .badge {
-      font-size: 11px;
-      padding: 3px 8px;
-      border-radius: 999px;
-      font-weight: 700;
-    }
-    .badge-paid { background: rgba(34,197,94,0.18); color: #86efac; }
-    .badge-part { background: rgba(245,158,11,0.18); color: #fcd34d; }
-    .badge-unpaid { background: rgba(239,68,68,0.18); color: #fca5a5; }
-    .meta { font-size: 12px; color: var(--muted); margin: 6px 0 10px 0; line-height: 1.6; }
-    .actions { display: flex; flex-wrap: wrap; gap: 8px; }
-    .actions .btn { flex: 1; min-width: 90px; }
-    .toolbar { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; }
+
     .hidden { display: none !important; }
   </style>
 </head>
 <body>
-  <header>
-    <div class="brand">
-      <div class="brand-icon">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-          <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/>
-        </svg>
-      </div>
-      <div>
-        <h1 id="molidaTitle">منظومة المولدة الأهلية</h1>
-        <div class="sub" id="activeRoleText">الوضع الحالي: أدمن</div>
-      </div>
-    </div>
-    <button class="role-pill" onclick="toggleRole()">تبديل: أدمن / جابي</button>
-  </header>
-
   <div class="container">
-    <div class="stats">
-      <div class="stat-card">
-        <div class="stat-label">عدد المشتركين</div>
-        <div class="stat-val" id="statCount">0</div>
-      </div>
-      <div class="stat-card">
-        <div class="stat-label">المستلم</div>
-        <div class="stat-val" id="statPaid" style="color:#86efac;">0</div>
-      </div>
-      <div class="stat-card">
-        <div class="stat-label">المتبقي</div>
-        <div class="stat-val" id="statRemain" style="color:#fcd34d;">0</div>
-      </div>
-    </div>
-
-    <div class="card" id="adminSection">
-      <div class="card-title">إضافة مشترك جديد</div>
-      <form id="addForm" onsubmit="addSubscriber(event)">
-        <div class="grid-2">
+    <!-- Header -->
+    <div class="header-card">
+      <div class="header-top">
+        <div class="brand">
+          <div class="bolt-icon">⚡</div>
           <div>
-            <label>اسم المشترك *</label>
-            <input type="text" id="nameInput" required placeholder="مثال: أبو محمد" />
-          </div>
-          <div>
-            <label>رقم هاتف الواتساب (بدون صفر البداية أو مع رمز البلد)</label>
-            <input type="tel" id="phoneInput" placeholder="مثال: 9647700000000" />
-          </div>
-          <div>
-            <label>رقم العمود / الجوزة (اختياري)</label>
-            <input type="text" id="poleInput" placeholder="اختياري - يمكن تركه فارغاً" />
-          </div>
-          <div>
-            <label>الأمبيرات</label>
-            <input type="number" id="ampsInput" min="1" step="0.5" value="5" required />
-          </div>
-          <div>
-            <label>المبلغ الكلي المطلوب *</label>
-            <input type="number" id="totalInput" min="0" step="250" required placeholder="مثال: 50000" />
-          </div>
-          <div>
-            <label>المدفوع مسبقاً (اختياري)</label>
-            <input type="number" id="paidInput" min="0" step="250" value="0" />
-          </div>
-          <div>
-            <label>اسم الجابي المسؤول (اختياري)</label>
-            <input type="text" id="collectorInput" placeholder="مثال: جابي المنطقة الأولى" />
-          </div>
-          <div>
-            <label>اسم المولدة</label>
-            <input type="text" id="generatorNameInput" value="مولدة الجهاد الأهلية" oninput="updateGeneratorName()" />
+            <h1>إدارة المولدة الأهلية</h1>
+            <select id="monthSelect" class="month-select" onchange="saveMonth()">
+              <option value="كانون الأول 2026">كانون الأول 2026</option>
+              <option value="تشرين الثاني 2026">تشرين الثاني 2026</option>
+              <option value="كانون الثاني 2027">كانون الثاني 2027</option>
+              <option value="شباط 2027">شباط 2027</option>
+            </select>
           </div>
         </div>
-        <button type="submit" class="btn btn-primary">حفظ المشترك</button>
-      </form>
+        <div class="header-badges">
+          <button id="genStatusBtn" class="pill-btn status-stopped" onclick="toggleGenStatus()">● متوقفة</button>
+          <button id="roleBtn" class="pill-btn" onclick="toggleRole()">👤 وضع الأدمن</button>
+        </div>
+      </div>
+
+      <div class="main-tabs">
+        <button id="tabMainJibaya" class="main-tab active" onclick="switchMainTab('jibaya')">الجباية والمشتركين</button>
+        <button id="tabMainMaint" class="main-tab" onclick="switchMainTab('maint')">تشغيل وصيانة المولدة</button>
+      </div>
     </div>
 
-    <div class="card">
-      <div class="card-title">قائمة المشتركين والجباية</div>
-      <div class="search-row">
-        <input type="text" id="searchInput" placeholder="ابحث بالاسم أو العمود أو الجابي..." oninput="render()" />
-        <select id="filterSelect" onchange="render()" style="max-width:140px;">
-          <option value="all">الكل</option>
-          <option value="unpaid">غير مسدد</option>
-          <option value="part">تسديد جزئي</option>
-          <option value="paid">واصل بالكامل</option>
-        </select>
+    <!-- SECTION 1: JIBAYA & SUBSCRIBERS -->
+    <div id="sectionJibaya">
+      <!-- Tariff Card -->
+      <div class="card" id="tariffCard">
+        <div class="tariff-grid">
+          <div class="tariff-box gold">
+            <div class="tariff-label"><span class="dot" style="background:var(--gold)"></span> سعر الأمبير الذهبي</div>
+            <div class="tariff-val gold-text" id="goldPriceDisp">15,000 د.ع</div>
+          </div>
+          <div class="tariff-box">
+            <div class="tariff-label"><span class="dot" style="background:var(--muted)"></span> سعر الأمبير العادي</div>
+            <div class="tariff-val" id="normalPriceDisp">10,000 د.ع</div>
+          </div>
+        </div>
+        <button id="editTariffBtn" class="btn-secondary" onclick="openTariffModal()">✏️ تعديل التسعيرة</button>
       </div>
 
-      <div class="toolbar" id="adminToolbar">
-        <button class="btn btn-ghost" onclick="exportBackup()">تصدير نسخة JSON</button>
-        <button class="btn btn-del" onclick="clearAllData()">مسح كل البيانات</button>
+      <!-- 4 Stats Cards -->
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-title"><span>إجمالي الأمبيرات</span><span>⚡</span></div>
+          <div class="stat-main" id="statTotalAmps">0 A</div>
+          <div class="stat-sub" id="statAmpSplit">ذهبي: 0A • عادي: 0A</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-title"><span>الجباية المتوقعة</span><span>📋</span></div>
+          <div class="stat-main" id="statExpected">0 د.ع</div>
+          <div class="stat-sub" id="statSubCount">عدد المشتركين: 0 مشترك</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-title"><span>المبالغ المستلمة</span><span class="emerald-text">✔</span></div>
+          <div class="stat-main emerald-text" id="statReceived">0 د.ع</div>
+          <div class="stat-sub red-text" id="statDebt">المتبقي (ديون): 0 د.ع</div>
+        </div>
+        <div class="stat-card highlight" id="profitCard">
+          <div class="stat-title"><span>صافي الربح الفعلي</span><span class="gold-text">📈</span></div>
+          <div class="stat-main gold-text" id="statProfit">0 د.ع</div>
+          <div class="stat-sub" id="statExpenses">المصاريف: 0 د.ع</div>
+        </div>
       </div>
 
-      <div id="listContainer"></div>
+      <!-- Sub Tabs -->
+      <div class="sub-tabs">
+        <button id="subTabSubs" class="sub-tab active" onclick="switchSubTab('subs')">سجل المشتركين</button>
+        <button id="subTabExp" class="sub-tab" onclick="switchSubTab('exp')">المصاريف والكاز</button>
+      </div>
+
+      <!-- Subscribers Panel -->
+      <div id="panelSubs">
+        <input type="text" id="searchInput" class="search-box" placeholder="🔍 ابحث بالاسم أو رقم الجوزة/العمود..." oninput="renderAll()" />
+        <div class="filter-row">
+          <button class="filter-pill active" data-filter="all" onclick="setFilter('all', this)">الكل</button>
+          <button class="filter-pill" data-filter="debt" onclick="setFilter('debt', this)">عليهم ديون</button>
+          <button class="filter-pill" data-filter="paid" onclick="setFilter('paid', this)">مسدد بالكامل</button>
+          <button class="filter-pill" data-filter="gold" onclick="setFilter('gold', this)">ذهبي</button>
+          <button class="filter-pill" data-filter="normal" onclick="setFilter('normal', this)">عادي</button>
+        </div>
+        <button id="addSubBtn" class="btn-primary" onclick="openSubModal()">+ إضافة مشترك جديد</button>
+        <div id="subscribersList"></div>
+      </div>
+
+      <!-- Expenses Panel -->
+      <div id="panelExp" class="hidden">
+        <button id="addExpBtn" class="btn-primary" onclick="openExpModal()">+ إضافة مصروف / شراء كاز</button>
+        <div id="expensesList"></div>
+      </div>
+    </div>
+
+    <!-- SECTION 2: GENERATOR OPERATION & MAINTENANCE -->
+    <div id="sectionMaint" class="hidden">
+      <div class="card">
+        <div class="stat-title"><span>حالة تشغيل المولدة الحالية</span><span>⚙️</span></div>
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-top:8px;">
+          <div>
+            <div class="stat-main" id="maintStatusText">متوقفة حالياً</div>
+            <div class="stat-sub">اضغط لتغيير حالة التشغيل وتسجيل الملاحظات</div>
+          </div>
+          <button class="btn-primary" style="width:auto; margin:0; padding:10px 16px;" onclick="toggleGenStatus()">تبديل الحالة</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3 style="margin:0 0 10px; font-size:15px;">إضافة سجل صيانة أو تشغيل</h3>
+        <div class="field">
+          <label>نوع العملية (تبديل دهن، فلاتر، ساعات تشغيل، صيانة...)</label>
+          <input type="text" id="maintTitle" placeholder="مثال: تبديل دهن وفلاتر المولدة الكبيرة" />
+        </div>
+        <div class="field">
+          <label>التفاصيل أو عداد الساعات</label>
+          <input type="text" id="maintNote" placeholder="مثال: عداد 1450 ساعة - تم الفحص" />
+        </div>
+        <button class="btn-primary" style="margin-bottom:0;" onclick="addMaintLog()">حفظ في سجل الصيانة</button>
+      </div>
+
+      <div id="maintList"></div>
+    </div>
+  </div>
+
+  <!-- MODAL: ADD SUBSCRIBER -->
+  <div class="modal-backdrop" id="subModal">
+    <div class="modal">
+      <h3>إضافة مشترك جديد</h3>
+      <div class="field">
+        <label>اسم المشترك *</label>
+        <input type="text" id="mSubName" placeholder="مثال: أبو محمد" />
+      </div>
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+        <div class="field">
+          <label>نوع الاشتراك</label>
+          <select id="mSubType">
+            <option value="gold">ذهبي</option>
+            <option value="normal">عادي</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>عدد الأمبيرات *</label>
+          <input type="number" id="mSubAmps" value="5" min="1" />
+        </div>
+      </div>
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+        <div class="field">
+          <label>رقم الجوزة / العمود</label>
+          <input type="text" id="mSubPole" placeholder="مثال: عمود 12" />
+        </div>
+        <div class="field">
+          <label>الجابي المسؤول</label>
+          <input type="text" id="mSubCollector" placeholder="مثال: جابي المنطقة 1" />
+        </div>
+      </div>
+      <div class="field">
+        <label>رقم الواتساب (بدون صفر البداية أو مع 964)</label>
+        <input type="tel" id="mSubPhone" placeholder="9647700000000" />
+      </div>
+      <div class="field">
+        <label>المبلغ المدفوع مسبقاً (د.ع)</label>
+        <input type="number" id="mSubPaid" value="0" min="0" />
+      </div>
+      <div class="modal-btns">
+        <button class="btn-primary" style="margin:0;" onclick="saveSubscriber()">حفظ المشترك</button>
+        <button class="btn-secondary" onclick="closeModal('subModal')">إلغاء</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: TARIFF -->
+  <div class="modal-backdrop" id="tariffModal">
+    <div class="modal">
+      <h3>تعديل تسعيرة الأمبير</h3>
+      <div class="field">
+        <label>سعر الأمبير الذهبي (د.ع)</label>
+        <input type="number" id="mGoldPrice" />
+      </div>
+      <div class="field">
+        <label>سعر الأمبير العادي (د.ع)</label>
+        <input type="number" id="mNormalPrice" />
+      </div>
+      <div class="modal-btns">
+        <button class="btn-primary" style="margin:0;" onclick="saveTariff()">حفظ التسعيرة</button>
+        <button class="btn-secondary" onclick="closeModal('tariffModal')">إلغاء</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: PAYMENT -->
+  <div class="modal-backdrop" id="payModal">
+    <div class="modal">
+      <h3 id="payModalTitle">تسديد دفعة</h3>
+      <p id="payModalInfo" style="font-size:13px; color:var(--muted); margin-top:0;"></p>
+      <div class="field">
+        <label>المبلغ المستلم الآن (د.ع)</label>
+        <input type="number" id="mPayAmount" />
+      </div>
+      <div class="modal-btns">
+        <button class="btn-primary" style="margin:0;" onclick="confirmPayment()">تأكيد التسديد</button>
+        <button class="btn-secondary" onclick="closeModal('payModal')">إلغاء</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: EXPENSE -->
+  <div class="modal-backdrop" id="expModal">
+    <div class="modal">
+      <h3>إضافة مصروف أو شراء كاز</h3>
+      <div class="field">
+        <label>بيان المصروف *</label>
+        <input type="text" id="mExpTitle" placeholder="مثال: شراء 500 لتر كاز" />
+      </div>
+      <div class="field">
+        <label>المبلغ (د.ع) *</label>
+        <input type="number" id="mExpAmount" placeholder="250000" />
+      </div>
+      <div class="modal-btns">
+        <button class="btn-primary" style="margin:0;" onclick="saveExpense()">حفظ المصروف</button>
+        <button class="btn-secondary" onclick="closeModal('expModal')">إلغاء</button>
+      </div>
     </div>
   </div>
 
   <script>
-    const STORAGE_KEY = "molida_subscribers_v1";
-    const GEN_KEY = "molida_generator_name_v1";
-    let role = "admin";
-    let subscribers = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
-    let generatorName = localStorage.getItem(GEN_KEY) || "مولدة الجهاد الأهلية";
-    document.getElementById("molidaTitle").textContent = generatorName;
-    document.getElementById("generatorNameInput").value = generatorName;
+    const STORAGE_KEY = 'molida_ahliya_v2';
+    let state = JSON.parse(localStorage.getItem(STORAGE_KEY)) || {
+      month: 'كانون الأول 2026',
+      running: false,
+      role: 'admin',
+      goldPrice: 15000,
+      normalPrice: 10000,
+      subscribers: [
+        { id: 1, name: 'أبو محمد', type: 'gold', amps: 10, pole: 'عمود 4', collector: 'جابي 1', phone: '9647700000001', paid: 150000 },
+        { id: 2, name: 'علي حسين', type: 'normal', amps: 5, pole: 'عمود 7', collector: 'جابي 1', phone: '9647700000002', paid: 25000 }
+      ],
+      expenses: [
+        { id: 1, title: 'شراء كاز (الوجبة الأولى)', amount: 100000, date: '2026-12-01' }
+      ],
+      maintLogs: [
+        { id: 1, title: 'فحص مستوى الدهن والماء', note: 'جاهزة للتشغيل', date: '2026-12-01' }
+      ]
+    };
 
-    function save() {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(subscribers));
-      render();
+    let currentFilter = 'all';
+    let payingSubId = null;
+
+    function persist() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
     }
 
-    function updateGeneratorName() {
-      generatorName = document.getElementById("generatorNameInput").value.trim() || "مولدة الجهاد الأهلية";
-      localStorage.setItem(GEN_KEY, generatorName);
-      document.getElementById("molidaTitle").textContent = generatorName;
+    function fmt(num) {
+      return Number(num || 0).toLocaleString('en-US');
+    }
+
+    function saveMonth() {
+      state.month = document.getElementById('monthSelect').value;
+      persist();
+    }
+
+    function toggleGenStatus() {
+      state.running = !state.running;
+      persist();
+      renderAll();
     }
 
     function toggleRole() {
-      role = role === "admin" ? "collector" : "admin";
-      document.getElementById("activeRoleText").textContent =
-        role === "admin" ? "الوضع الحالي: أدمن" : "الوضع الحالي: جابي";
-      document.getElementById("adminSection").classList.toggle("hidden", role !== "admin");
-      document.getElementById("adminToolbar").classList.toggle("hidden", role !== "admin");
-      render();
+      state.role = state.role === 'admin' ? 'collector' : 'admin';
+      persist();
+      renderAll();
     }
 
-    function addSubscriber(e) {
-      e.preventDefault();
-      const name = document.getElementById("nameInput").value.trim();
-      const phone = document.getElementById("phoneInput").value.replace(/\D/g, "");
-      const pole = document.getElementById("poleInput").value.trim();
-      const amps = parseFloat(document.getElementById("ampsInput").value || "0");
-      const total = parseFloat(document.getElementById("totalInput").value || "0");
-      const paid = Math.min(total, parseFloat(document.getElementById("paidInput").value || "0"));
-      const collector = document.getElementById("collectorInput").value.trim();
+    function switchMainTab(tab) {
+      document.getElementById('sectionJibaya').classList.toggle('hidden', tab !== 'jibaya');
+      document.getElementById('sectionMaint').classList.toggle('hidden', tab !== 'maint');
+      document.getElementById('tabMainJibaya').classList.toggle('active', tab === 'jibaya');
+      document.getElementById('tabMainMaint').classList.toggle('active', tab === 'maint');
+    }
 
-      if (!name || total <= 0) return;
+    function switchSubTab(tab) {
+      document.getElementById('panelSubs').classList.toggle('hidden', tab !== 'subs');
+      document.getElementById('panelExp').classList.toggle('hidden', tab !== 'exp');
+      document.getElementById('subTabSubs').classList.toggle('active', tab === 'subs');
+      document.getElementById('subTabExp').classList.toggle('active', tab === 'exp');
+    }
 
-      subscribers.unshift({
-        id: Date.now().toString(),
+    function setFilter(f, el) {
+      currentFilter = f;
+      document.querySelectorAll('.filter-pill').forEach(b => b.classList.remove('active'));
+      el.classList.add('active');
+      renderAll();
+    }
+
+    function openModal(id) { document.getElementById(id).classList.add('open'); }
+    function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+
+    function openTariffModal() {
+      document.getElementById('mGoldPrice').value = state.goldPrice;
+      document.getElementById('mNormalPrice').value = state.normalPrice;
+      openModal('tariffModal');
+    }
+
+    function saveTariff() {
+      state.goldPrice = Number(document.getElementById('mGoldPrice').value) || 15000;
+      state.normalPrice = Number(document.getElementById('mNormalPrice').value) || 10000;
+      persist();
+      closeModal('tariffModal');
+      renderAll();
+    }
+
+    function openSubModal() {
+      document.getElementById('mSubName').value = '';
+      document.getElementById('mSubAmps').value = 5;
+      document.getElementById('mSubPole').value = '';
+      document.getElementById('mSubCollector').value = '';
+      document.getElementById('mSubPhone').value = '';
+      document.getElementById('mSubPaid').value = 0;
+      openModal('subModal');
+    }
+
+    function saveSubscriber() {
+      const name = document.getElementById('mSubName').value.trim();
+      const amps = Number(document.getElementById('mSubAmps').value) || 0;
+      if (!name || amps <= 0) return alert('يرجى إدخال اسم المشترك وعدد الأمبيرات');
+
+      state.subscribers.unshift({
+        id: Date.now(),
         name,
-        phone,
-        pole,
+        type: document.getElementById('mSubType').value,
         amps,
-        total,
-        paid,
-        collector,
-        updatedAt: new Date().toLocaleDateString("ar-IQ")
+        pole: document.getElementById('mSubPole').value.trim() || 'غير محدد',
+        collector: document.getElementById('mSubCollector').value.trim() || 'عام',
+        phone: document.getElementById('mSubPhone').value.trim(),
+        paid: Number(document.getElementById('mSubPaid').value) || 0
       });
-
-      e.target.reset();
-      document.getElementById("ampsInput").value = "5";
-      document.getElementById("paidInput").value = "0";
-      document.getElementById("generatorNameInput").value = generatorName;
-      save();
+      persist();
+      closeModal('subModal');
+      renderAll();
     }
 
-    function recordPayment(id) {
-      const sub = subscribers.find(s => s.id === id);
+    function getSubTotal(sub) {
+      const rate = sub.type === 'gold' ? state.goldPrice : state.normalPrice;
+      return sub.amps * rate;
+    }
+
+    function openPayModal(id) {
+      const sub = state.subscribers.find(s => s.id === id);
       if (!sub) return;
-      const remain = Math.max(0, sub.total - sub.paid);
-      if (remain === 0) {
-        alert("المشترك مسدد بالكامل.");
-        return;
-      }
-      const input = prompt(`المبلغ المتبقي على (${sub.name}): ${remain.toLocaleString()}\nأدخل المبلغ المستلم الآن:`, remain);
-      if (input === null) return;
-      const amount = parseFloat(input);
-      if (isNaN(amount) || amount <= 0) {
-        alert("يرجى إدخال مبلغ صحيح أكبر من صفر.");
-        return;
-      }
-      sub.paid = Math.min(sub.total, sub.paid + amount);
-      sub.updatedAt = new Date().toLocaleDateString("ar-IQ");
-      save();
+      payingSubId = id;
+      const total = getSubTotal(sub);
+      const rem = Math.max(0, total - sub.paid);
+      document.getElementById('payModalTitle').innerText = 'تسديد دفعة: ' + sub.name;
+      document.getElementById('payModalInfo').innerText = `المطلوب الكلي: ${fmt(total)} د.ع | المتبقي حالياً: ${fmt(rem)} د.ع`;
+      document.getElementById('mPayAmount').value = rem;
+      openModal('payModal');
     }
 
-    function sendReceipt(id) {
-      const sub = subscribers.find(s => s.id === id);
+    function confirmPayment() {
+      const sub = state.subscribers.find(s => s.id === payingSubId);
+      const addAmt = Number(document.getElementById('mPayAmount').value) || 0;
+      if (sub && addAmt > 0) {
+        sub.paid += addAmt;
+        persist();
+        renderAll();
+      }
+      closeModal('payModal');
+    }
+
+    function sendWhatsApp(id) {
+      const sub = state.subscribers.find(s => s.id === id);
       if (!sub) return;
-      const remain = Math.max(0, sub.total - sub.paid);
-      const lines = [
-        `*وصل تسديد - ${generatorName}*`,
-        `الاسم: ${sub.name}`,
-        sub.pole ? `العمود / الجوزة: ${sub.pole}` : null,
-        `الأمبيرات: ${sub.amps}`,
-        `المبلغ الكلي: ${sub.total.toLocaleString()}`,
-        `المدفوع: ${sub.paid.toLocaleString()}`,
-        `المتبقي: ${remain.toLocaleString()}`,
-        sub.collector ? `الجابي: ${sub.collector}` : null,
-        `التاريخ: ${sub.updatedAt}`
-      ].filter(Boolean).join("\n");
-
-      const encoded = encodeURIComponent(lines);
-      const url = sub.phone ? `https://wa.me/${sub.phone}?text=${encoded}` : `https://wa.me/?text=${encoded}`;
-      window.open(url, "_blank");
+      const total = getSubTotal(sub);
+      const rem = Math.max(0, total - sub.paid);
+      const typeLabel = sub.type === 'gold' ? 'ذهبي' : 'عادي';
+      const msg = `وصل اشتراك - إدارة المولدة الأهلية\n` +
+        `الشهر: ${state.month}\n` +
+        `المشترك: ${sub.name}\n` +
+        `الاشتراك: ${sub.amps} أمبير (${typeLabel})\n` +
+        `المبلغ الكلي: ${fmt(total)} د.ع\n` +
+        `المدفوع: ${fmt(sub.paid)} د.ع\n` +
+        `المتبقي: ${fmt(rem)} د.ع`;
+      const phone = (sub.phone || '').replace(/[^0-9]/g, '');
+      const url = phone ? `https://wa.me/${phone}?text=${encodeURIComponent(msg)}` : `https://wa.me/?text=${encodeURIComponent(msg)}`;
+      window.open(url, '_blank');
     }
 
-    function deleteSubscriber(id) {
-      if (role !== "admin") return;
-      if (!confirm("هل تريد حذف هذا المشترك؟")) return;
-      subscribers = subscribers.filter(s => s.id !== id);
-      save();
+    function deleteSub(id) {
+      if (!confirm('حذف هذا المشترك؟')) return;
+      state.subscribers = state.subscribers.filter(s => s.id !== id);
+      persist();
+      renderAll();
     }
 
-    function clearAllData() {
-      if (role !== "admin") return;
-      if (!confirm("سيتم مسح جميع المشتركين والدفعات المحفوظة على هذا الجهاز. هل أنت متأكد؟")) return;
-      subscribers = [];
-      save();
+    function openExpModal() {
+      document.getElementById('mExpTitle').value = '';
+      document.getElementById('mExpAmount').value = '';
+      openModal('expModal');
     }
 
-    function exportBackup() {
-      const blob = new Blob([JSON.stringify({ generatorName, subscribers }, null, 2)], { type: "application/json" });
-      const a = document.createElement("a");
-      a.href = URL.createObjectURL(blob);
-      a.download = "molida-backup.json";
-      a.click();
+    function saveExpense() {
+      const title = document.getElementById('mExpTitle').value.trim();
+      const amount = Number(document.getElementById('mExpAmount').value) || 0;
+      if (!title || amount <= 0) return alert('يرجى إدخال بيان المصروف والمبلغ');
+      state.expenses.unshift({
+        id: Date.now(),
+        title,
+        amount,
+        date: new Date().toISOString().slice(0, 10)
+      });
+      persist();
+      closeModal('expModal');
+      renderAll();
     }
 
-    function render() {
-      const q = document.getElementById("searchInput").value.trim().toLowerCase();
-      const filter = document.getElementById("filterSelect").value;
+    function deleteExp(id) {
+      if (!confirm('حذف هذا المصروف؟')) return;
+      state.expenses = state.expenses.filter(e => e.id !== id);
+      persist();
+      renderAll();
+    }
 
-      let totalPaidAll = 0;
-      let totalRemainAll = 0;
-      subscribers.forEach(s => {
-        totalPaidAll += Number(s.paid || 0);
-        totalRemainAll += Math.max(0, Number(s.total || 0) - Number(s.paid || 0));
+    function addMaintLog() {
+      const title = document.getElementById('maintTitle').value.trim();
+      const note = document.getElementById('maintNote').value.trim();
+      if (!title) return alert('اكتب نوع العملية أولاً');
+      state.maintLogs.unshift({
+        id: Date.now(),
+        title,
+        note,
+        date: new Date().toISOString().slice(0, 10)
+      });
+      document.getElementById('maintTitle').value = '';
+      document.getElementById('maintNote').value = '';
+      persist();
+      renderAll();
+    }
+
+    function renderAll() {
+      const isAdmin = state.role === 'admin';
+      document.getElementById('monthSelect').value = state.month;
+
+      // Status & Role
+      const statusBtn = document.getElementById('genStatusBtn');
+      statusBtn.className = 'pill-btn ' + (state.running ? 'status-running' : 'status-stopped');
+      statusBtn.innerText = state.running ? '● تعمل الآن' : '● متوقفة';
+      document.getElementById('maintStatusText').innerText = state.running ? 'المولدة تعمل حالياً ⚡' : 'المولدة متوقفة حالياً';
+
+      document.getElementById('roleBtn').innerText = isAdmin ? '👤 وضع الأدمن' : '🧾 وضع الجابي';
+      document.getElementById('editTariffBtn').classList.toggle('hidden', !isAdmin);
+      document.getElementById('profitCard').classList.toggle('hidden', !isAdmin);
+      document.getElementById('subTabExp').classList.toggle('hidden', !isAdmin);
+
+      // Tariff display
+      document.getElementById('goldPriceDisp').innerText = fmt(state.goldPrice) + ' د.ع';
+      document.getElementById('normalPriceDisp').innerText = fmt(state.normalPrice) + ' د.ع';
+
+      // Calculations
+      let goldAmps = 0, normalAmps = 0, expected = 0, received = 0;
+      state.subscribers.forEach(s => {
+        if (s.type === 'gold') goldAmps += s.amps;
+        else normalAmps += s.amps;
+        expected += getSubTotal(s);
+        received += s.paid;
+      });
+      const debt = Math.max(0, expected - received);
+      const totalExp = state.expenses.reduce((acc, e) => acc + e.amount, 0);
+      const profit = received - totalExp;
+
+      document.getElementById('statTotalAmps').innerText = (goldAmps + normalAmps) + ' A';
+      document.getElementById('statAmpSplit').innerText = `ذهبي: ${goldAmps}A • عادي: ${normalAmps}A`;
+      document.getElementById('statExpected').innerText = fmt(expected) + ' د.ع';
+      document.getElementById('statSubCount').innerText = `عدد المشتركين: ${state.subscribers.length} مشترك`;
+      document.getElementById('statReceived').innerText = fmt(received) + ' د.ع';
+      document.getElementById('statDebt').innerText = `المتبقي (ديون): ${fmt(debt)} د.ع`;
+      document.getElementById('statProfit').innerText = fmt(profit) + ' د.ع';
+      document.getElementById('statExpenses').innerText = `المصاريف: ${fmt(totalExp)} د.ع`;
+
+      // Subscribers list
+      const q = document.getElementById('searchInput').value.trim().toLowerCase();
+      const filtered = state.subscribers.filter(s => {
+        const total = getSubTotal(s);
+        const rem = Math.max(0, total - s.paid);
+        if (currentFilter === 'debt' && rem <= 0) return false;
+        if (currentFilter === 'paid' && rem > 0) return false;
+        if (currentFilter === 'gold' && s.type !== 'gold') return false;
+        if (currentFilter === 'normal' && s.type !== 'normal') return false;
+        if (!q) return true;
+        return s.name.toLowerCase().includes(q) || (s.pole || '').toLowerCase().includes(q) || (s.collector || '').toLowerCase().includes(q);
       });
 
-      document.getElementById("statCount").textContent = subscribers.length;
-      document.getElementById("statPaid").textContent = totalPaidAll.toLocaleString();
-      document.getElementById("statRemain").textContent = totalRemainAll.toLocaleString();
-
-      const filtered = subscribers.filter(s => {
-        const remain = Math.max(0, s.total - s.paid);
-        const matchesQuery =
-          !q ||
-          (s.name || "").toLowerCase().includes(q) ||
-          (s.pole || "").toLowerCase().includes(q) ||
-          (s.collector || "").toLowerCase().includes(q);
-
-        const matchesFilter =
-          filter === "all" ||
-          (filter === "paid" && remain === 0) ||
-          (filter === "part" && s.paid > 0 && remain > 0) ||
-          (filter === "unpaid" && s.paid === 0);
-
-        return matchesQuery && matchesFilter;
-      });
-
-      const container = document.getElementById("listContainer");
-      if (!filtered.length) {
-        container.innerHTML = `<div class="sub" style="text-align:center;color:var(--muted);">لا توجد سجلات مطابقة حالياً.</div>`;
-        return;
-      }
-
-      container.innerHTML = filtered.map(s => {
-        const remain = Math.max(0, s.total - s.paid);
-        let badge = `<span class="badge badge-unpaid">غير مسدد</span>`;
-        if (remain === 0) badge = `<span class="badge badge-paid">واصل بالكامل</span>`;
-        else if (s.paid > 0) badge = `<span class="badge badge-part">جزئي</span>`;
-
+      const subListEl = document.getElementById('subscribersList');
+      subListEl.innerHTML = filtered.length ? filtered.map(s => {
+        const total = getSubTotal(s);
+        const rem = Math.max(0, total - s.paid);
+        const isGold = s.type === 'gold';
         return `
-          <div class="subscriber">
-            <div class="sub-top">
-              <div class="sub-name">${escapeHtml(s.name)}</div>
-              ${badge}
+          <div class="sub-item">
+            <div class="sub-item-top">
+              <div>
+                <div class="sub-name">${s.name}</div>
+                <div class="sub-meta">📍 ${s.pole} • 🧾 الجابي: ${s.collector}</div>
+              </div>
+              <span class="badge ${isGold ? 'badge-gold' : 'badge-normal'}">${s.amps}A ${isGold ? 'ذهبي' : 'عادي'}</span>
             </div>
-            <div class="meta">
-              ${s.pole ? `العمود/الجوزة: <b>${escapeHtml(s.pole)}</b> • ` : ""}
-              الأمبيرات: <b>${s.amps}</b><br/>
-              الكلي: <b>${Number(s.total).toLocaleString()}</b> •
-              المدفوع: <b style="color:#86efac;">${Number(s.paid).toLocaleString()}</b> •
-              المتبقي: <b style="color:#fcd34d;">${remain.toLocaleString()}</b>
-              ${s.collector ? `<br/>الجابي: ${escapeHtml(s.collector)}` : ""}
+            <div class="sub-money">
+              <div><span>المطلوب</span><strong>${fmt(total)}</strong></div>
+              <div><span>المستلم</span><strong class="emerald-text">${fmt(s.paid)}</strong></div>
+              <div><span>المتبقي</span><strong class="${rem > 0 ? 'red-text' : 'emerald-text'}">${fmt(rem)}</strong></div>
             </div>
-            <div class="actions">
-              <button class="btn btn-pay" onclick="recordPayment('${s.id}')">تسجيل دفعة</button>
-              <button class="btn btn-wa" onclick="sendReceipt('${s.id}')">وصل واتساب</button>
-              ${role === "admin" ? `<button class="btn btn-del" onclick="deleteSubscriber('${s.id}')">حذف</button>` : ""}
+            <div class="sub-actions">
+              <button class="act-btn act-pay" onclick="openPayModal(${s.id})">💵 تسديد</button>
+              <button class="act-btn act-wa" onclick="sendWhatsApp(${s.id})">📲 وصل واتساب</button>
+              ${isAdmin ? `<button class="act-btn act-del" onclick="deleteSub(${s.id})">🗑️</button>` : ''}
             </div>
           </div>
         `;
-      }).join("");
+      }).join('') : '<div class="card" style="text-align:center; color:var(--muted);">لا يوجد مشتركين مطابقين</div>';
+
+      // Expenses list
+      const expListEl = document.getElementById('expensesList');
+      expListEl.innerHTML = state.expenses.length ? state.expenses.map(e => `
+        <div class="sub-item" style="display:flex; justify-content:space-between; align-items:center;">
+          <div>
+            <div class="sub-name">${e.title}</div>
+            <div class="sub-meta">📅 ${e.date}</div>
+          </div>
+          <div style="display:flex; align-items:center; gap:8px;">
+            <strong class="red-text">${fmt(e.amount)} د.ع</strong>
+            ${isAdmin ? `<button class="act-btn act-del" style="padding:6px 10px;" onclick="deleteExp(${e.id})">🗑️</button>` : ''}
+          </div>
+        </div>
+      `).join('') : '<div class="card" style="text-align:center; color:var(--muted);">لا توجد مصاريف مسجلة</div>';
+
+      // Maint list
+      const maintEl = document.getElementById('maintList');
+      maintEl.innerHTML = state.maintLogs.map(m => `
+        <div class="sub-item">
+          <div class="sub-name">🛠️ ${m.title}</div>
+          <div class="sub-meta" style="margin-top:4px;">${m.note || ''} • 📅 ${m.date}</div>
+        </div>
+      `).join('');
     }
 
-    function escapeHtml(str) {
-      return String(str).replace(/[&<>"']/g, m => ({
-        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
-      }[m]));
-    }
-
-    render();
+    renderAll();
   </script>
 </body>
 </html>
